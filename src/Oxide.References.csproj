@@ -20,7 +20,8 @@
     <PackageReference Include="ILRepack" Version="2.0.44" GeneratePathProperty="true" PrivateAssets="all" />
     <PackageReference Include="Mono.Cecil" Version="0.11.6" PrivateAssets="all" />
     <PackageReference Include="WebSocketSharpFork" Version="1.0.4" PrivateAssets="all" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" PrivateAssets="all" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" PrivateAssets="all" Condition="'$(TargetFramework)' != 'net11.0'" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" PrivateAssets="runtime;contentfiles;analyzers;build" Condition="'$(TargetFramework)' == 'net11.0'" />
     <PackageReference Include="ZString" Version="2.6.0" PrivateAssets="all" />
     <PackageReference Include="System.Text.Json" Version="8.0.6" PrivateAssets="all" Condition="'$(TargetFramework)' != 'net11.0'" />
 
@@ -50,6 +51,7 @@
       <NuGetMergeAssemblies Include="@(ReferenceCopyLocalPaths)" Condition="
         '%(Extension)' == '.dll'
         and '%(NuGetPackageId)' != 'ILRepack'
+        and !('$(TargetFramework)' == 'net11.0' and '%(NuGetPackageId)' == 'Newtonsoft.Json')
         and '%(NuGetPackageId)' != 'System.Memory'
         and '%(NuGetPackageId)' != 'System.Buffers'
         and '%(NuGetPackageId)' != 'System.Numerics.Vectors'
